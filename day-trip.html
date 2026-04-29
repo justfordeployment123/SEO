@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day Trips — Sunny Side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { DEFAULT: '#0b1220', 2: '#1a2233' },
+          muted: '#5b6478',
+          soft: '#8893a7',
+          line: { DEFAULT: '#e8eaef', 2: '#f1f3f7' },
+          warm: '#fafaf7',
+          cream: '#f6f3ec',
+          accent: { DEFAULT: '#b8895a', deep: '#8c6440', soft: '#ede4d6' },
+          gold: '#c9a961',
+          success: '#2a7d5f',
+          danger: '#b54b3a',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+    img { max-width: 100%; display: block; }
+    body { -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+    ::selection { background: #ede4d6; color: #0b1220; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body class="font-sans text-ink bg-white text-[15px] leading-relaxed">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-[100] bg-white/85 backdrop-blur-xl backdrop-saturate-[180%] border-b border-line/70">
+    <div class="max-w-[1240px] mx-auto px-8 flex items-center justify-between h-[76px]">
+      <a href="index.html" class="inline-flex items-baseline gap-1.5 font-serif text-[22px] font-semibold tracking-[-0.02em] text-ink hover:opacity-80 transition-opacity">
+        Sunny<span class="w-1.5 h-1.5 rounded-full bg-accent self-center mb-0.5 inline-block"></span>Side
+      </a>
+      <nav>
+        <ul class="hidden lg:flex gap-9 list-none m-0 p-0">
+          <li><a href="index.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Home</a></li>
+          <li><a href="day-trip.html" class="text-[13.5px] font-semibold text-ink relative py-1.5 after:absolute after:left-1/2 after:-translate-x-1/2 after:-bottom-1 after:w-1 after:h-1 after:rounded-full after:bg-accent">Day Trip</a></li>
+          <li><a href="private-tour.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Private Tour</a></li>
+          <li><a href="overnight-tour.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Overnight</a></li>
+          <li><a href="tours.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">All Tours</a></li>
+          <li><a href="about.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">About</a></li>
+          <li><a href="contact.html" class="text-[13.5px] font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted px-3 py-2 rounded-lg hover:bg-warm hover:text-ink transition-colors">EN <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <a href="b2b-login.html" class="inline-flex items-center gap-2 px-[16px] py-2.5 rounded-full font-medium text-[13px] text-ink border border-line bg-white hover:border-ink hover:-translate-y-px hover:shadow-sm transition-all duration-200">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>B2B Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (compact) -->
+  <section class="bg-cream border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-8 py-9 flex items-end justify-between gap-6 flex-wrap">
+      <div>
+        <div class="flex items-center gap-2.5 text-[10.5px] tracking-[0.22em] uppercase text-muted mb-2.5">
+          <a href="index.html" class="hover:text-accent-deep transition-colors">Home</a>
+          <span class="text-soft">/</span>
+          <span class="text-ink-2 font-semibold">Day Trip</span>
+        </div>
+        <h1 class="font-serif font-medium tracking-[-0.02em] leading-none text-[34px] text-ink">Day Trip<span class="text-accent">.</span></h1>
+      </div>
+      <p class="text-[13px] text-muted max-w-[380px] leading-[1.6] hidden md:block">Single-day journeys — sunrise to sunset, depth without the planning.</p>
+    </div>
+  </section>
+
+
+  <!-- TOURS SECTION (sidebar + 2-col grid) -->
+  <section class="pt-10 pb-24">
+    <div class="max-w-[1240px] mx-auto px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-7 items-start">
+
+        <!-- ===================== SIDEBAR ===================== -->
+        <aside class="space-y-5 lg:sticky lg:top-[100px]">
+
+          <!-- Search card -->
+          <div class="bg-white border border-line rounded-2xl p-5 shadow-[0_4px_20px_-12px_rgba(11,18,32,.08)]">
+            <div class="space-y-3">
+              <label class="block relative">
+                <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Where to?</span>
+                <input type="text" value="Cappadocia, Türkiye" class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none transition-colors">
+              </label>
+              <label class="block relative">
+                <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Date range</span>
+                <input type="text" placeholder="Choose your dates" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none transition-colors">
+              </label>
+            </div>
+          </div>
+
+          <!-- Filters card -->
+          <div class="bg-white border border-line rounded-2xl p-5 shadow-[0_4px_20px_-12px_rgba(11,18,32,.08)]">
+
+            <!-- Price Range -->
+            <h3 class="text-[10.5px] tracking-[0.22em] uppercase text-ink font-bold mb-4">Price Range</h3>
+            <div class="px-1">
+              <div class="relative h-[3px] bg-line-2 rounded-full mb-3">
+                <div class="absolute h-full bg-accent rounded-full" style="left:0%;right:14%"></div>
+                <div class="absolute -top-1.5 -ml-2 w-4 h-4 bg-white border-2 border-accent rounded-full shadow-sm" style="left:0%"></div>
+                <div class="absolute -top-1.5 -ml-2 w-4 h-4 bg-white border-2 border-accent rounded-full shadow-sm" style="left:86%"></div>
+              </div>
+              <div class="flex justify-between text-[12px] text-ink-2 font-semibold tabular-nums mt-3">
+                <span>€0</span>
+                <span>€428+</span>
+              </div>
+            </div>
+
+            <hr class="my-6 border-line-2">
+
+            <!-- Tour Duration -->
+            <h3 class="text-[14px] font-semibold text-ink mb-4">Tour Duration</h3>
+            <ul class="space-y-3">
+              <li>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="checkbox" class="peer sr-only">
+                  <span class="w-[18px] h-[18px] rounded-[5px] border border-line-2 flex items-center justify-center peer-checked:bg-ink peer-checked:border-ink transition-colors flex-none">
+                    <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="flex-1 text-[13.5px] text-ink-2 group-hover:text-ink transition-colors">1 Hour</span>
+                  <span class="text-[11.5px] text-soft tabular-nums">3</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="checkbox" checked class="peer sr-only">
+                  <span class="w-[18px] h-[18px] rounded-[5px] border border-line-2 flex items-center justify-center peer-checked:bg-ink peer-checked:border-ink transition-colors flex-none">
+                    <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="flex-1 text-[13.5px] text-ink-2 group-hover:text-ink transition-colors">1 Day</span>
+                  <span class="text-[11.5px] text-soft tabular-nums">28</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="checkbox" class="peer sr-only">
+                  <span class="w-[18px] h-[18px] rounded-[5px] border border-line-2 flex items-center justify-center peer-checked:bg-ink peer-checked:border-ink transition-colors flex-none">
+                    <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="flex-1 text-[13.5px] text-ink-2 group-hover:text-ink transition-colors">Half day</span>
+                  <span class="text-[11.5px] text-soft tabular-nums">14</span>
+                </label>
+              </li>
+              <li>
+                <label class="flex items-center gap-3 cursor-pointer group">
+                  <input type="checkbox" class="peer sr-only">
+                  <span class="w-[18px] h-[18px] rounded-[5px] border border-line-2 flex items-center justify-center peer-checked:bg-ink peer-checked:border-ink transition-colors flex-none">
+                    <svg class="w-3 h-3 text-white opacity-0 peer-checked:opacity-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="flex-1 text-[13.5px] text-ink-2 group-hover:text-ink transition-colors">Group tour</span>
+                  <span class="text-[11.5px] text-soft tabular-nums">22</span>
+                </label>
+              </li>
+            </ul>
+
+            <hr class="my-6 border-line-2">
+
+            <!-- Tags -->
+            <h3 class="text-[14px] font-semibold text-ink mb-4">Tags</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Family</button>
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Adventure</button>
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Nature</button>
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Photo</button>
+              <button class="px-3 py-1.5 bg-accent text-white border border-accent rounded-full text-[12px] font-medium">Foodie</button>
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Solo</button>
+              <button class="px-3 py-1.5 bg-warm border border-line-2 rounded-full text-[12px] font-medium text-ink-2 hover:border-accent hover:text-accent-deep transition-colors">Couples</button>
+            </div>
+
+            <hr class="my-6 border-line-2">
+
+            <button class="w-full text-center text-[12px] tracking-[0.16em] uppercase text-muted hover:text-accent-deep font-semibold transition-colors">Reset filters</button>
+          </div>
+        </aside>
+
+        <!-- ===================== MAIN CONTENT ===================== -->
+        <div>
+          <!-- Top bar: results + sort -->
+          <div class="flex items-center justify-between gap-4 px-5 py-4 bg-white border border-line rounded-2xl mb-7 shadow-[0_4px_20px_-12px_rgba(11,18,32,.08)] reveal">
+            <p class="text-[13px] text-ink-2"><span class="font-semibold text-ink tabular-nums">8</span> results found</p>
+            <label class="inline-flex items-center gap-2 text-[13px]">
+              <span class="text-muted">Sort by</span>
+              <select class="border-none bg-transparent font-[inherit] text-[13px] font-semibold text-ink cursor-pointer focus:outline-none appearance-none pr-1">
+                <option>Most popular</option>
+                <option>Price (low → high)</option>
+                <option>Price (high → low)</option>
+                <option>Top-rated</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- 2-col grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 reveal">
+
+            <!-- Card 1 — Cappadocia Blue Tour -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  1 Day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Cappadocia Blue Tour</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[13px] text-soft line-through tabular-nums">€44.9</span>
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€34.9</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center px-2.5 py-1 bg-danger/10 text-danger text-[11px] font-bold tracking-[0.04em] rounded-md">−22%</span>
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 2 — Cappadocia Red Tour -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  1 Day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Cappadocia Red Tour</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[13px] text-soft line-through tabular-nums">€49.9</span>
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€44.9</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center px-2.5 py-1 bg-danger/10 text-danger text-[11px] font-bold tracking-[0.04em] rounded-md">−10%</span>
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 3 — Sunset Valley Hike -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  1 Day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Sunset Valley Hike</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€59</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 4 — Hot Air Balloon (Bestseller) -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <span class="absolute top-3.5 left-3.5 z-[2] px-2.5 py-1.5 bg-ink text-white rounded-md text-[10px] font-semibold tracking-[0.16em] uppercase backdrop-blur-md">Bestseller</span>
+                <img src="https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  30 min
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Hot Air Balloon — Sunrise Flight</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[13px] text-soft line-through tabular-nums">€289</span>
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€249</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center px-2.5 py-1 bg-danger/10 text-danger text-[11px] font-bold tracking-[0.04em] rounded-md">−14%</span>
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 5 — Underground City -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1454942901704-3c44c11b2ad1?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  1 Day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Underground City Adventure</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€89</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 6 — Pottery Workshop -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Half day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Pottery Workshop in Avanos</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€69</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 7 — Wine Tasting -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1599661046827-dacde6976549?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Half day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Wine Tasting in Ürgüp</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€79</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Card 8 — Horseback Riding -->
+            <a href="tour-detail.html" class="block group bg-white border border-line rounded-2xl overflow-hidden hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 transition-all duration-300">
+              <div class="relative aspect-[16/10] overflow-hidden bg-warm">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&auto=format&fit=crop&q=85" alt="" class="w-full h-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]">
+                <button class="absolute top-3.5 right-3.5 w-10 h-10 bg-white/95 rounded-full flex items-center justify-center backdrop-blur-xl hover:scale-110 transition-all z-[2]" aria-label="Save" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active'); const s=this.querySelector('svg'); if(this.classList.contains('active')){s.setAttribute('fill','#b54b3a');s.style.stroke='#b54b3a';} else {s.setAttribute('fill','none');s.style.stroke='';}">
+                  <svg class="w-4 h-4 stroke-ink fill-none" style="stroke-width:2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+              </div>
+              <div class="p-5">
+                <div class="flex items-center gap-2 text-[12px] text-muted mb-3 font-medium">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  1 Day
+                </div>
+                <h3 class="font-serif text-[19px] font-medium tracking-[-0.012em] leading-[1.25] mb-4 text-ink">Horseback Riding through the Valleys</h3>
+                <div>
+                  <span class="block text-[10.5px] text-muted mb-1.5 font-medium tracking-[0.04em]">Starting Price</span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-[26px] font-semibold text-ink tracking-[-0.02em] leading-none tabular-nums">€99</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 mt-4 pt-3.5 border-t border-line">
+                  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-ink group-hover:gap-1.5 group-hover:text-accent-deep transition-all">
+                    Detail
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </span>
+                </div>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- PAGINATION -->
+          <nav class="flex items-center justify-center gap-1.5 mt-12 reveal">
+            <a href="#" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-medium text-ink-2 border border-line-2 hover:bg-warm hover:border-ink hover:text-ink transition-all">←</a>
+            <span class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-semibold bg-ink text-white">1</span>
+            <a href="#" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-medium text-ink-2 hover:bg-warm hover:text-ink transition-all">2</a>
+            <a href="#" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-medium text-ink-2 hover:bg-warm hover:text-ink transition-all">3</a>
+            <span class="w-10 h-10 inline-flex items-center justify-center text-[13px] text-soft">…</span>
+            <a href="#" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-medium text-ink-2 hover:bg-warm hover:text-ink transition-all">8</a>
+            <a href="#" class="w-10 h-10 inline-flex items-center justify-center rounded-full text-[13px] font-medium text-ink-2 border border-line-2 hover:bg-warm hover:border-ink hover:text-ink transition-all">→</a>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-warm mt-20 pt-20 pb-8 border-t border-line">
+    <div class="max-w-[1240px] mx-auto px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-14 mb-14">
+        <div class="max-w-[320px]">
+          <a href="index.html" class="inline-flex items-baseline gap-1.5 font-serif text-[26px] font-semibold tracking-[-0.02em] text-ink mb-[18px] block">
+            Sunny<span class="w-1.5 h-1.5 rounded-full bg-accent self-center mb-0.5 inline-block"></span>Side
+          </a>
+          <p class="text-[13.5px] text-muted leading-[1.7] mb-6">Curated travel experiences in Cappadocia and beyond — designed for travelers who notice the small things.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink-2 hover:bg-ink hover:text-white hover:border-ink hover:-translate-y-0.5 transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink-2 hover:bg-ink hover:text-white hover:border-ink hover:-translate-y-0.5 transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink-2 hover:bg-ink hover:text-white hover:border-ink hover:-translate-y-0.5 transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-[10.5px] uppercase tracking-[0.22em] text-accent-deep mb-[22px] font-semibold">Explore</h5>
+          <ul class="list-none flex flex-col gap-3 m-0 p-0">
+            <li><a href="index.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Home</a></li>
+            <li><a href="tours.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">All tours</a></li>
+            <li><a href="day-trip.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Day trips</a></li>
+            <li><a href="private-tour.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Private tours</a></li>
+            <li><a href="overnight-tour.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Overnight escapes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-[10.5px] uppercase tracking-[0.22em] text-accent-deep mb-[22px] font-semibold">Company</h5>
+          <ul class="list-none flex flex-col gap-3 m-0 p-0">
+            <li><a href="about.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">About us</a></li>
+            <li><a href="b2b-login.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">B2B portal</a></li>
+            <li><a href="contact.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Contact</a></li>
+            <li><a href="privacy.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Privacy policy</a></li>
+            <li><a href="terms.html" class="text-[13.5px] text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Terms of use</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-[10.5px] uppercase tracking-[0.22em] text-accent-deep mb-[22px] font-semibold">Stay in the loop</h5>
+          <p class="text-[13.5px] text-muted leading-[1.65] mb-4">Quiet emails — once a month — with new journeys and seasonal offers.</p>
+          <form class="flex bg-white border border-line rounded-full p-1 focus-within:border-ink transition-colors" onsubmit="event.preventDefault()">
+            <input type="email" placeholder="your@email.com" required class="flex-1 border-none bg-transparent px-[18px] py-2.5 font-[inherit] text-[13px] text-ink placeholder:text-soft focus:outline-none">
+            <button class="px-[18px] py-2.5 bg-ink text-white rounded-full font-medium text-[13px] hover:bg-accent-deep transition-colors">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-line pt-7 flex items-center justify-between flex-wrap gap-4">
+        <span class="text-[12px] text-muted tracking-[0.02em]">© 2026 Sunny Side. All rights reserved. · <a href="privacy.html" class="text-ink-2 ml-1.5 hover:text-accent-deep transition-colors">Privacy</a> · <a href="terms.html" class="text-ink-2 hover:text-accent-deep transition-colors">Terms</a></span>
+        <span class="text-[12px] text-muted flex items-center gap-2">Powered by <strong class="font-serif text-[13px] text-ink font-semibold tracking-[-0.01em]">commoware</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-[18px] py-3.5 pl-3.5 bg-white border border-line rounded-full shadow-lg text-[13px] font-medium text-ink hover:-translate-y-0.5 hover:shadow-xl transition-all duration-[250ms] group">
+    <span class="w-8 h-8 bg-[#25D366] rounded-full flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:rotate-12">
+      <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    </span>
+    Need help?
+  </a>
+
+  <script>
+    // Image fallbacks for broken Unsplash IDs
+    const FALLBACKS = [
+      'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&auto=format&fit=crop&q=85',
+      'https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&auto=format&fit=crop&q=85'
+    ];
+    document.querySelectorAll('img').forEach((img, i) => {
+      img.addEventListener('error', () => {
+        if (!img.dataset.fallback) {
+          img.dataset.fallback = '1';
+          img.src = FALLBACKS[i % FALLBACKS.length];
+        }
+      }, { once: false });
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>

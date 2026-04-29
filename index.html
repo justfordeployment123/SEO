@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunny Side — Curated travel in Cappadocia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..700;1,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink:  { DEFAULT: '#11192b', soft: '#2a3147' },
+            body: '#4a5063',
+            muted: '#7a8094',
+            hairline: { DEFAULT: '#ebe4d6', 2: '#e3dccd' },
+            paper: '#ffffff',
+            cream: { DEFAULT: '#f4eee2', 2: '#ede5d4' },
+            accent: { DEFAULT: '#b8804a', 2: '#d9a878', soft: '#ead9bf' },
+            bad:  '#b04a3e',
+            good: '#2a7d52',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Times New Roman', 'serif'],
+            sans:  ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-feature-settings: "ss01","cv11"; font-size: 15px; line-height: 1.5; }
+      a { color: inherit; text-decoration: none; }
+      button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+      img { max-width: 100%; display: block; }
+      ::selection { background: #ead9bf; color: #11192b; }
+    }
+    @layer components {
+      .eyebrow {
+        @apply inline-flex items-center gap-3 text-[11px] tracking-[.24em] uppercase text-accent font-semibold;
+      }
+      .eyebrow::before {
+        content: ""; @apply w-[22px] h-px bg-current flex-none;
+      }
+      .eyebrow-center { @apply justify-center; }
+      .h-display {
+        @apply font-serif font-medium leading-[1.04] tracking-[-0.028em] text-ink mt-[14px];
+        font-size: clamp(40px, 4.6vw, 60px);
+      }
+      .hs-tab-active { @apply bg-ink text-white; }
+      .heart-on svg { fill: #b04a3e; stroke: #b04a3e; }
+    }
+  </style>
+</head>
+<body class="font-sans text-ink bg-paper">
+
+<!-- Icon library -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tours"    viewBox="0 0 24 24"><path d="M5 4v17l4-3 4 3 4-3 3 3V4z"/></symbol>
+  <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M3 17h18M5 17l1-7h12l1 7"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></symbol>
+  <symbol id="i-hotel"    viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></symbol>
+  <symbol id="i-villa"    viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v10H3z"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-pin"      viewBox="0 0 24 24"><path d="M12 21s-7-7-7-12a7 7 0 0114 0c0 5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-cal"      viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-people"   viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.5 0 5 1.5 5 4"/></symbol>
+  <symbol id="i-search"   viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24"><path d="M5 19L19 5M9 5h10v10"/></symbol>
+  <symbol id="i-arrow-r"  viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-clock"    viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-star"     viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-heart"    viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C1 9.5 2.5 6 6 6c2 0 3.5 1 4 3 .5-2 2-3 4-3 3.5 0 5 3.5 3.5 6-2.5 4.4-9.5 9-9.5 9z"/></symbol>
+  <symbol id="i-check"    viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+  <symbol id="i-shield"   viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-phone"    viewBox="0 0 24 24"><path d="M5 4h3l2 5-2 1c1 3 3 5 6 6l1-2 5 2v3c0 1-1 2-2 2C9 21 3 15 3 6c0-1 1-2 2-2z"/></symbol>
+  <symbol id="i-price"    viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 000 7H14a3.5 3.5 0 010 7H6"/></symbol>
+  <symbol id="i-mail"     viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-user"     viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-chev-d"   viewBox="0 0 10 10"><path d="M2 4l3 3 3-3"/></symbol>
+  <symbol id="i-wa"       viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.51 3.84 1.49 5.51L2 22l4.71-1.6a9.86 9.86 0 005.33 1.55h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01A9.83 9.83 0 0012.04 2z"/></symbol>
+  <symbol id="i-ig"       viewBox="0 0 24 24"><path d="M7 2h10c2.8 0 5 2.2 5 5v10c0 2.8-2.2 5-5 5H7c-2.8 0-5-2.2-5-5V7c0-2.8 2.2-5 5-5zm5 5a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm5.5-3a1 1 0 100 2 1 1 0 000-2z"/></symbol>
+  <symbol id="i-fb"       viewBox="0 0 24 24"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v7h3v-7h3l1-3h-4V9.5c0-.3.2-.5.5-.5z"/></symbol>
+  <symbol id="i-x"        viewBox="0 0 24 24"><path d="M18.9 3H22l-7.5 8.6L23 21h-7.1l-5.5-7-6.3 7H1l8.1-9.3L1 3h7.3l5 6.5L18.9 3zm-1.2 16h1.9L7.4 5h-2L17.7 19z"/></symbol>
+  <symbol id="i-pn"       viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.6 19.3c-.1-.8-.2-2 0-2.9.2-.8 1.2-5 1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.9-2.5.9 0 1.3.7 1.3 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.3-2 3.3-4.9 0-2.5-1.8-4.3-4.5-4.3-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.5 0 .1.1.2.1.3 0 .1-.1.4-.1.6 0 .2-.2.3-.4.2-1.4-.7-2.3-2.7-2.3-4.4 0-3.6 2.6-6.9 7.5-6.9 3.9 0 7 2.8 7 6.5 0 3.9-2.5 7.1-5.9 7.1-1.2 0-2.3-.6-2.6-1.3l-.7 2.7c-.3 1-1 2.3-1.5 3A10 10 0 1012 2z"/></symbol>
+</svg>
+
+
+<!-- Navigation (absolute, sits atop hero) -->
+<header class="absolute top-0 left-0 right-0 z-30 bg-white border-b border-hairline">
+  <div class="grid items-center gap-12 max-w-[1200px] mx-auto px-8 py-5" style="grid-template-columns:auto 1fr auto">
+    <a href="index.html" class="inline-flex items-center gap-0.5 font-serif text-[22px] font-semibold tracking-[-0.015em] text-ink">
+      Sunny<span class="w-[5px] h-[5px] rounded-full bg-accent mx-1.5 mb-[3px] self-end inline-block"></span><span class="italic font-medium">Side</span>
+    </a>
+    <nav class="justify-self-center hidden lg:block">
+      <ul class="list-none m-0 p-0 flex gap-8 text-[14px] text-body font-medium">
+        <li><a href="index.html" class="relative py-1.5 transition-colors duration-150 text-ink after:absolute after:left-0 after:right-0 after:-bottom-[3px] after:h-[1.5px] after:bg-accent after:rounded-sm">Home</a></li>
+        <li><a href="day-trip.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">Day Trips</a></li>
+        <li><a href="private-tour.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">Private Tours</a></li>
+        <li><a href="overnight-tour.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">Overnight</a></li>
+        <li><a href="tours.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">All Tours</a></li>
+        <li><a href="about.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">About</a></li>
+        <li><a href="contact.html" class="relative py-1.5 transition-colors duration-150 hover:text-ink">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-[18px] text-[14px]">
+      <span class="inline-flex items-center gap-1.5 text-body font-medium px-1 py-1.5">EN <svg width="10" height="10"><use href="#i-chev-d"/></svg></span>
+      <a href="b2b-login.html" class="inline-flex items-center justify-center gap-2.5 text-[13px] font-medium px-4 py-[11px] rounded-full border border-hairline-2 text-ink transition-all duration-150 hover:border-ink hover:bg-white whitespace-nowrap">
+        <svg width="14" height="14" class="stroke-current fill-none stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-user"/></svg> B2B Portal
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<!-- Hero -->
+<section class="relative h-[760px] pt-[73px] bg-[#152437] isolate">
+  <!-- background image with gradient overlay -->
+  <div class="absolute inset-0 z-0 overflow-hidden bg-cover bg-[center_35%]" style="background-image:url('https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=2400&q=80&auto=format&fit=crop')">
+    <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(10,15,30,.55) 0%,rgba(10,15,30,.35) 40%,rgba(10,15,30,.45) 70%,rgba(10,15,30,.75) 100%),linear-gradient(90deg,rgba(10,15,30,.55) 0%,rgba(10,15,30,.10) 55%,rgba(10,15,30,0) 100%)"></div>
+  </div>
+
+  <!-- hero content -->
+  <div class="relative z-[2] max-w-[1200px] mx-auto px-8 pt-[100px] text-white">
+    <span class="eyebrow" style="color:#f0e6d2">Curated travel · Cappadocia 2026</span>
+    <h1 class="font-serif font-medium leading-[.98] tracking-[-0.035em] mt-[18px] max-w-[780px] text-white" style="font-size:clamp(56px,7.2vw,96px);text-shadow:0 2px 24px rgba(10,15,30,.5),0 1px 2px rgba(10,15,30,.3)">
+      Seize the<span class="block italic font-normal mt-1" style="color:#f4cf9c;text-shadow:0 2px 28px rgba(10,15,30,.7),0 1px 3px rgba(10,15,30,.5)">quiet moment.</span>
+    </h1>
+    <p class="mt-6 max-w-[440px] text-[15.5px] leading-[1.65]" style="color:rgba(255,255,255,.92);text-shadow:0 1px 12px rgba(10,15,30,.5)">
+      Slow journeys through ancient valleys, sunrise balloon flights, and stays in cave hotels — designed for travelers who notice the small things.
+    </p>
+  </div>
+
+  <!-- vertical side text -->
+  <span class="absolute right-[38px] top-1/2 -translate-y-1/2 z-[2] hidden lg:block text-[11px] tracking-[.28em] uppercase font-semibold [writing-mode:vertical-rl]" style="color:rgba(255,255,255,.7)">
+    <span class="block w-px h-[46px] mx-auto mb-[14px]" style="background:rgba(255,255,255,.4)"></span>
+    12,000 travelers · since 2014
+  </span>
+
+  <!-- hero search panel -->
+  <div class="absolute left-1/2 -translate-x-1/2 bottom-12 z-[5] w-[min(1080px,calc(100%-64px))] rounded-[18px] p-2.5" style="background:rgba(255,255,255,0.97);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border:1px solid rgba(255,255,255,0.5);box-shadow:0 24px 60px -20px rgba(10,15,30,.45),0 1px 0 rgba(255,255,255,.6) inset">
+    <!-- tabs -->
+    <div class="flex gap-1 px-1 pt-1 pb-2 overflow-x-auto scrollbar-none" id="hs-tabs">
+      <button type="button" class="hs-tab inline-flex items-center gap-2 px-[18px] py-2.5 text-[13px] font-medium rounded-full transition-all duration-150 bg-ink text-white flex-none" data-active="true">
+        <svg width="15" height="15" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-tours"/></svg> Tours
+      </button>
+      <button type="button" class="hs-tab inline-flex items-center gap-2 px-[18px] py-2.5 text-[13px] font-medium rounded-full transition-all duration-150 text-body hover:bg-[#f3eddf] hover:text-ink flex-none">
+        <svg width="15" height="15" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-transfer"/></svg> Transfer
+      </button>
+      <button type="button" class="hs-tab inline-flex items-center gap-2 px-[18px] py-2.5 text-[13px] font-medium rounded-full transition-all duration-150 text-body hover:bg-[#f3eddf] hover:text-ink flex-none">
+        <svg width="15" height="15" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-hotel"/></svg> Hotels
+      </button>
+      <button type="button" class="hs-tab inline-flex items-center gap-2 px-[18px] py-2.5 text-[13px] font-medium rounded-full transition-all duration-150 text-body hover:bg-[#f3eddf] hover:text-ink flex-none">
+        <svg width="15" height="15" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-villa"/></svg> Villas
+      </button>
+    </div>
+    <!-- form -->
+    <form class="grid gap-px rounded-xl overflow-hidden" style="grid-template-columns:1.3fr 1fr 1fr auto;background:#ebe4d6" onsubmit="event.preventDefault();location.href='tours.html';">
+      <label class="flex flex-col gap-1 px-[18px] bg-white cursor-text transition-colors duration-150 hover:bg-[#fbf8f1] min-h-[74px] justify-center">
+        <span class="text-[11px] font-semibold tracking-[.18em] uppercase text-muted leading-none">Destination</span>
+        <span class="flex items-center gap-2.5">
+          <svg width="16" height="16" class="flex-none text-accent stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-pin"/></svg>
+          <input type="text" placeholder="Cappadocia, Türkiye" class="flex-1 min-w-0 border-0 bg-transparent outline-none font-sans text-[14.5px] font-medium text-ink placeholder:text-muted placeholder:font-normal p-0">
+        </span>
+      </label>
+      <label class="flex flex-col gap-1 px-[18px] bg-white cursor-text transition-colors duration-150 hover:bg-[#fbf8f1] min-h-[74px] justify-center">
+        <span class="text-[11px] font-semibold tracking-[.18em] uppercase text-muted leading-none">Dates</span>
+        <span class="flex items-center gap-2.5">
+          <svg width="16" height="16" class="flex-none text-accent stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cal"/></svg>
+          <input type="text" placeholder="Choose your dates" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="flex-1 min-w-0 border-0 bg-transparent outline-none font-sans text-[14.5px] font-medium text-ink placeholder:text-muted placeholder:font-normal p-0">
+        </span>
+      </label>
+      <label class="flex flex-col gap-1 px-[18px] bg-white cursor-text transition-colors duration-150 hover:bg-[#fbf8f1] min-h-[74px] justify-center">
+        <span class="text-[11px] font-semibold tracking-[.18em] uppercase text-muted leading-none">Travelers</span>
+        <span class="flex items-center gap-2.5">
+          <svg width="16" height="16" class="flex-none text-accent stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-people"/></svg>
+          <input type="text" placeholder="2 adults · 0 kids" class="flex-1 min-w-0 border-0 bg-transparent outline-none font-sans text-[14.5px] font-medium text-ink placeholder:text-muted placeholder:font-normal p-0">
+        </span>
+      </label>
+      <button type="submit" class="inline-flex items-center justify-center gap-2 px-8 min-w-[140px] text-[14px] font-semibold bg-ink text-white transition-all duration-150 hover:bg-black active:translate-y-px">
+        <svg width="16" height="16" class="flex-none stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-search"/></svg>
+        <span>Search</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+
+<!-- Stats strip -->
+<section class="bg-cream py-24 relative z-[1]" style="padding-top:96px;padding-bottom:72px">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-hairline-2">
+      <div class="px-6 py-8 text-center border-r border-hairline-2">
+        <div class="font-serif text-[52px] font-medium tracking-[-0.03em] text-ink leading-none">12<span class="text-accent font-normal">+</span></div>
+        <div class="mt-3 text-[11px] tracking-[.22em] uppercase text-body font-semibold">Years curating</div>
+      </div>
+      <div class="px-6 py-8 text-center lg:border-r border-hairline-2">
+        <div class="font-serif text-[52px] font-medium tracking-[-0.03em] text-ink leading-none">50<span class="text-accent font-normal">k</span></div>
+        <div class="mt-3 text-[11px] tracking-[.22em] uppercase text-body font-semibold">Happy travelers</div>
+      </div>
+      <div class="px-6 py-8 text-center border-r border-hairline-2 border-t lg:border-t-0">
+        <div class="font-serif text-[52px] font-medium tracking-[-0.03em] text-ink leading-none">4.9<span class="text-accent font-normal text-[32px] tracking-normal">/5</span></div>
+        <div class="mt-3 text-[11px] tracking-[.22em] uppercase text-body font-semibold">Average rating</div>
+      </div>
+      <div class="px-6 py-8 text-center border-t lg:border-t-0">
+        <div class="font-serif text-[52px] font-medium tracking-[-0.03em] text-ink leading-none">120<span class="text-accent font-normal">+</span></div>
+        <div class="mt-3 text-[11px] tracking-[.22em] uppercase text-body font-semibold">Curated journeys</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Browse by style -->
+<section class="py-[104px] pb-14 bg-white">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <!-- section head -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-8 mb-12">
+      <div>
+        <span class="eyebrow">Browse by style</span>
+        <h2 class="h-display">Find the journey<br><span class="italic font-normal text-accent">that fits your pace.</span></h2>
+      </div>
+      <p class="text-body text-[14px] leading-[1.6] max-w-[400px] lg:text-right">Whether you have a few hours or a full week, every itinerary is designed by people who actually live in the valleys they show you.</p>
+    </div>
+
+    <!-- style cards grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <a href="day-trip.html" class="group relative h-[340px] rounded-2xl overflow-hidden bg-[#222] text-white isolate shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-all duration-[250ms] hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[800ms] group-hover:scale-[1.06]" style="background-image:url('https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=900&q=80&auto=format&fit=crop')"></div>
+        <div class="absolute inset-0 z-[1]" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%)"></div>
+        <span class="absolute top-[18px] left-5 z-[2] font-serif italic text-[14px] font-medium" style="color:rgba(255,255,255,.85)">01</span>
+        <div class="absolute left-5 right-5 bottom-5 z-[2] flex items-end justify-between gap-4">
+          <div>
+            <div class="font-serif text-[24px] font-semibold tracking-[-0.018em] leading-[1.1]">Day Trip</div>
+            <div class="text-[12.5px] mt-1.5 leading-[1.45]" style="color:rgba(255,255,255,.78)">From sunrise to sunset</div>
+          </div>
+          <span class="w-[38px] h-[38px] rounded-full flex-none inline-flex items-center justify-center bg-white text-ink shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5">
+            <svg width="14" height="14" class="stroke-current fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-ne"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="private-tour.html" class="group relative h-[340px] rounded-2xl overflow-hidden bg-[#222] text-white isolate shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-all duration-[250ms] hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[800ms] group-hover:scale-[1.06]" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&q=80&auto=format&fit=crop')"></div>
+        <div class="absolute inset-0 z-[1]" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%)"></div>
+        <span class="absolute top-[18px] left-5 z-[2] font-serif italic text-[14px] font-medium" style="color:rgba(255,255,255,.85)">02</span>
+        <div class="absolute left-5 right-5 bottom-5 z-[2] flex items-end justify-between gap-4">
+          <div>
+            <div class="font-serif text-[24px] font-semibold tracking-[-0.018em] leading-[1.1]">Private Tour</div>
+            <div class="text-[12.5px] mt-1.5 leading-[1.45]" style="color:rgba(255,255,255,.78)">Tailored just for you</div>
+          </div>
+          <span class="w-[38px] h-[38px] rounded-full flex-none inline-flex items-center justify-center bg-white text-ink shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5">
+            <svg width="14" height="14" class="stroke-current fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-ne"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="overnight-tour.html" class="group relative h-[340px] rounded-2xl overflow-hidden bg-[#222] text-white isolate shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-all duration-[250ms] hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[800ms] group-hover:scale-[1.06]" style="background-image:url('https://images.unsplash.com/photo-1669111958842-76794e19f707?w=900&q=85&auto=format&fit=crop')"></div>
+        <div class="absolute inset-0 z-[1]" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%)"></div>
+        <span class="absolute top-[18px] left-5 z-[2] font-serif italic text-[14px] font-medium" style="color:rgba(255,255,255,.85)">03</span>
+        <div class="absolute left-5 right-5 bottom-5 z-[2] flex items-end justify-between gap-4">
+          <div>
+            <div class="font-serif text-[24px] font-semibold tracking-[-0.018em] leading-[1.1]">Overnight</div>
+            <div class="text-[12.5px] mt-1.5 leading-[1.45]" style="color:rgba(255,255,255,.78)">Stay longer, see more</div>
+          </div>
+          <span class="w-[38px] h-[38px] rounded-full flex-none inline-flex items-center justify-center bg-white text-ink shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5">
+            <svg width="14" height="14" class="stroke-current fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-ne"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <a href="tours.html" class="group relative h-[340px] rounded-2xl overflow-hidden bg-[#222] text-white isolate shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-all duration-[250ms] hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[800ms] group-hover:scale-[1.06]" style="background-image:url('https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&q=80&auto=format&fit=crop')"></div>
+        <div class="absolute inset-0 z-[1]" style="background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%)"></div>
+        <span class="absolute top-[18px] left-5 z-[2] font-serif italic text-[14px] font-medium" style="color:rgba(255,255,255,.85)">04</span>
+        <div class="absolute left-5 right-5 bottom-5 z-[2] flex items-end justify-between gap-4">
+          <div>
+            <div class="font-serif text-[24px] font-semibold tracking-[-0.018em] leading-[1.1]">Balloon Ride</div>
+            <div class="text-[12.5px] mt-1.5 leading-[1.45]" style="color:rgba(255,255,255,.78)">Sky-high, before dawn</div>
+          </div>
+          <span class="w-[38px] h-[38px] rounded-full flex-none inline-flex items-center justify-center bg-white text-ink shadow-[0_1px_2px_rgba(17,25,43,.04),0_4px_14px_-6px_rgba(17,25,43,.08)] transition-transform duration-200 hover:translate-x-0.5 hover:-translate-y-0.5">
+            <svg width="14" height="14" class="stroke-current fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-ne"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Popular Tours -->
+<section class="py-14 pb-[104px] bg-white">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-8 mb-12">
+      <div>
+        <span class="eyebrow">Most loved</span>
+        <h2 class="h-display">Popular <span class="italic font-normal text-accent">this season.</span></h2>
+      </div>
+      <a href="tours.html" class="inline-flex items-center justify-center gap-2.5 text-[13.5px] font-medium px-[22px] py-[14px] rounded-full border border-hairline-2 text-ink transition-all duration-150 hover:border-ink hover:bg-white whitespace-nowrap self-end">
+        View all 120 journeys <svg width="14" height="14" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Tour card 1 -->
+      <a href="tour-detail.html" class="group flex flex-col transition-transform duration-200 hover:-translate-y-[3px]">
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#ddd] mb-[18px]">
+          <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[600ms] group-hover:scale-[1.05]" style="background-image:url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=900&q=80&auto=format&fit=crop')"></div>
+          <span class="absolute top-3 left-3 text-[10px] tracking-[.18em] uppercase font-semibold px-2.5 py-1.5 rounded-[6px] backdrop-blur-sm" style="background:rgba(17,25,43,.92);color:#fff">Bestseller</span>
+          <button class="heart absolute top-2.5 right-2.5 w-[34px] h-[34px] rounded-full flex items-center justify-center transition-transform duration-150 hover:scale-[1.08]" style="background:rgba(255,255,255,.95)" aria-label="Save">
+            <svg width="14" height="14" class="stroke-ink fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-3.5 text-[12px] text-body">
+          <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"/></svg>1 hour</span>
+          <span class="w-[3px] h-[3px] rounded-full bg-hairline-2"></span>
+          <span class="inline-flex items-center gap-1.5 text-ink font-semibold"><svg width="12" height="12" class="fill-accent stroke-none"><use href="#i-star"/></svg>4.9 <span class="text-muted font-normal">(842)</span></span>
+        </div>
+        <h3 class="font-serif text-[19px] font-semibold tracking-[-0.012em] leading-[1.3] text-ink mt-2.5 mb-0" style="display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px">Cappadocia private airport transfer</h3>
+        <div class="mt-4 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-[12px] text-muted line-through">€199</span>
+              <span class="font-serif text-[22px] font-semibold text-ink tracking-[-0.015em] leading-none">€179</span>
+              <span class="text-[10px] font-semibold text-accent tracking-[.02em] self-baseline">−10%</span>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5 tracking-[0.04em]">per person</div>
+          </div>
+          <span class="w-10 h-10 rounded-full border border-hairline-2 flex-none flex items-center justify-center text-body group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-all">
+            <svg width="13" height="13" class="stroke-current fill-none stroke-[2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Tour card 2 -->
+      <a href="tour-detail.html" class="group flex flex-col transition-transform duration-200 hover:-translate-y-[3px]">
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#ddd] mb-[18px]">
+          <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[600ms] group-hover:scale-[1.05]" style="background-image:url('https://images.unsplash.com/photo-1454942901704-3c44c11b2ad1?w=900&q=80&auto=format&fit=crop')"></div>
+          <span class="absolute top-3 left-3 text-[10px] tracking-[.18em] uppercase font-semibold px-2.5 py-1.5 rounded-[6px] backdrop-blur-sm bg-accent text-white">New</span>
+          <button class="heart on absolute top-2.5 right-2.5 w-[34px] h-[34px] rounded-full flex items-center justify-center transition-transform duration-150 hover:scale-[1.08]" style="background:rgba(255,255,255,.95)" aria-label="Saved">
+            <svg width="14" height="14" class="fill-bad stroke-bad stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-3.5 text-[12px] text-body">
+          <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"/></svg>1 day</span>
+          <span class="w-[3px] h-[3px] rounded-full bg-hairline-2"></span>
+          <span class="inline-flex items-center gap-1.5 text-ink font-semibold"><svg width="12" height="12" class="fill-accent stroke-none"><use href="#i-star"/></svg>4.8 <span class="text-muted font-normal">(516)</span></span>
+        </div>
+        <h3 class="font-serif text-[19px] font-semibold tracking-[-0.012em] leading-[1.3] text-ink mt-2.5 mb-0" style="display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px">Green Valley hike &amp; underground city</h3>
+        <div class="mt-4 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-[12px] text-muted line-through">€199</span>
+              <span class="font-serif text-[22px] font-semibold text-ink tracking-[-0.015em] leading-none">€179</span>
+              <span class="text-[10px] font-semibold text-accent tracking-[.02em] self-baseline">−10%</span>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5 tracking-[0.04em]">per person</div>
+          </div>
+          <span class="w-10 h-10 rounded-full border border-hairline-2 flex-none flex items-center justify-center text-body group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-all">
+            <svg width="13" height="13" class="stroke-current fill-none stroke-[2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Tour card 3 -->
+      <a href="tour-detail.html" class="group flex flex-col transition-transform duration-200 hover:-translate-y-[3px]">
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#ddd] mb-[18px]">
+          <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[600ms] group-hover:scale-[1.05]" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=900&q=80&auto=format&fit=crop')"></div>
+          <button class="heart absolute top-2.5 right-2.5 w-[34px] h-[34px] rounded-full flex items-center justify-center transition-transform duration-150 hover:scale-[1.08]" style="background:rgba(255,255,255,.95)" aria-label="Save">
+            <svg width="14" height="14" class="stroke-ink fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-3.5 text-[12px] text-body">
+          <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"/></svg>1 day</span>
+          <span class="w-[3px] h-[3px] rounded-full bg-hairline-2"></span>
+          <span class="inline-flex items-center gap-1.5 text-ink font-semibold"><svg width="12" height="12" class="fill-accent stroke-none"><use href="#i-star"/></svg>4.9 <span class="text-muted font-normal">(1.2k)</span></span>
+        </div>
+        <h3 class="font-serif text-[19px] font-semibold tracking-[-0.012em] leading-[1.3] text-ink mt-2.5 mb-0" style="display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px">Blue Tour — Ihlara Valley &amp; Selime</h3>
+        <div class="mt-4 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-[12px] text-muted line-through">€44</span>
+              <span class="font-serif text-[22px] font-semibold text-ink tracking-[-0.015em] leading-none">€34</span>
+              <span class="text-[10px] font-semibold text-accent tracking-[.02em] self-baseline">−22%</span>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5 tracking-[0.04em]">per person</div>
+          </div>
+          <span class="w-10 h-10 rounded-full border border-hairline-2 flex-none flex items-center justify-center text-body group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-all">
+            <svg width="13" height="13" class="stroke-current fill-none stroke-[2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Tour card 4 -->
+      <a href="tour-detail.html" class="group flex flex-col transition-transform duration-200 hover:-translate-y-[3px]">
+        <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#ddd] mb-[18px]">
+          <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[600ms] group-hover:scale-[1.05]" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=900&q=80&auto=format&fit=crop')"></div>
+          <button class="heart absolute top-2.5 right-2.5 w-[34px] h-[34px] rounded-full flex items-center justify-center transition-transform duration-150 hover:scale-[1.08]" style="background:rgba(255,255,255,.95)" aria-label="Save">
+            <svg width="14" height="14" class="stroke-ink fill-none stroke-[1.8]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+        <div class="flex items-center gap-3.5 text-[12px] text-body">
+          <span class="inline-flex items-center gap-1.5"><svg width="12" height="12" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"/></svg>1 day</span>
+          <span class="w-[3px] h-[3px] rounded-full bg-hairline-2"></span>
+          <span class="inline-flex items-center gap-1.5 text-ink font-semibold"><svg width="12" height="12" class="fill-accent stroke-none"><use href="#i-star"/></svg>4.7 <span class="text-muted font-normal">(689)</span></span>
+        </div>
+        <h3 class="font-serif text-[19px] font-semibold tracking-[-0.012em] leading-[1.3] text-ink mt-2.5 mb-0" style="display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:50px">Red Tour — Göreme open-air museum</h3>
+        <div class="mt-4 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-baseline gap-1.5">
+              <span class="text-[12px] text-muted line-through">€49</span>
+              <span class="font-serif text-[22px] font-semibold text-ink tracking-[-0.015em] leading-none">€44</span>
+              <span class="text-[10px] font-semibold text-accent tracking-[.02em] self-baseline">−10%</span>
+            </div>
+            <div class="text-[11px] text-muted mt-1.5 tracking-[0.04em]">per person</div>
+          </div>
+          <span class="w-10 h-10 rounded-full border border-hairline-2 flex-none flex items-center justify-center text-body group-hover:bg-ink group-hover:text-white group-hover:border-ink transition-all">
+            <svg width="13" height="13" class="stroke-current fill-none stroke-[2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Why Sunny Side (split feature) -->
+<section class="bg-cream py-[104px]">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-20 lg:gap-[80px] items-center">
+      <!-- image side -->
+      <div class="relative h-[440px] lg:h-[580px] rounded-2xl overflow-hidden bg-[#7a4a6c] shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?w=1600&q=80&auto=format&fit=crop')"></div>
+        <!-- floating review card -->
+        <div class="absolute left-5 bottom-5 z-[2] bg-white rounded-xl px-[18px] py-3 pl-[14px] flex items-center gap-3.5 shadow-[0_1px_2px_rgba(17,25,43,.05),0_18px_40px_-18px_rgba(17,25,43,.18)]">
+          <div class="w-10 h-10 rounded-full bg-accent-soft flex items-center justify-center flex-none">
+            <svg width="16" height="16" class="fill-accent stroke-none"><use href="#i-star"/></svg>
+          </div>
+          <div>
+            <div class="font-serif text-[18px] font-semibold text-ink leading-none tracking-[-0.01em]">4.9 / 5.0</div>
+            <div class="text-[11.5px] text-body mt-[3px]">Based on 12,400 reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- text side -->
+      <div>
+        <span class="eyebrow">Why Sunny Side</span>
+        <h3 class="h-display mt-3">Travel that<br><span class="italic font-normal text-accent">respects your time.</span></h3>
+        <p class="text-body text-[15px] leading-[1.65] mt-[18px] max-w-[480px]">We don't just send you to a place — we hand you a thread to pull. Every guide is local, every itinerary tested by hand, every booking confirmed by a real human within the hour.</p>
+
+        <div class="mt-8 pt-8 border-t border-hairline-2 flex flex-col gap-5">
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-white border border-hairline-2 flex items-center justify-center flex-none">
+              <svg width="14" height="14" class="stroke-accent fill-none stroke-[2.2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-[15px] text-ink tracking-[-0.005em]">Hand-picked local guides</div>
+              <div class="text-[13.5px] text-body mt-1 leading-[1.6] max-w-[440px]">Every guide we work with has lived in the region for at least a decade.</div>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-white border border-hairline-2 flex items-center justify-center flex-none">
+              <svg width="14" height="14" class="stroke-accent fill-none stroke-[2.2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-[15px] text-ink tracking-[-0.005em]">Flexible cancellation</div>
+              <div class="text-[13.5px] text-body mt-1 leading-[1.6] max-w-[440px]">Free cancellation up to 24 hours before your tour begins. No fine print.</div>
+            </div>
+          </div>
+          <div class="flex gap-4 items-start">
+            <div class="w-9 h-9 rounded-full bg-white border border-hairline-2 flex items-center justify-center flex-none">
+              <svg width="14" height="14" class="stroke-accent fill-none stroke-[2.2]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-[15px] text-ink tracking-[-0.005em]">Best-price guarantee</div>
+              <div class="text-[13.5px] text-body mt-1 leading-[1.6] max-w-[440px]">Find a lower price elsewhere and we'll match it — and refund the difference.</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="about.html" class="inline-flex items-center justify-center gap-2.5 mt-9 px-[22px] py-[14px] rounded-full border border-hairline-2 text-[13.5px] font-medium text-ink bg-white transition-all duration-150 hover:border-ink whitespace-nowrap">
+          Read our story <svg width="14" height="14" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-r"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Testimonial (dark band) -->
+<section class="bg-ink py-[104px] text-center relative overflow-hidden" style="color:#e6dfce">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <span class="eyebrow eyebrow-center" style="color:#d9a878">Travelers' words</span>
+    <div class="mt-7 mx-auto font-serif text-[64px] leading-[.5] font-medium" style="color:#d9a878">"</div>
+    <p class="font-serif font-normal leading-[1.4] tracking-[-0.015em] max-w-[840px] mx-auto mt-[18px]" style="font-size:clamp(24px,2.6vw,34px);color:#f3ecd9">
+      The kind of trip you talk about for years. Our guide knew every <span class="italic font-medium" style="color:#d9a878">quiet path,</span> every old story — we never once felt like tourists.
+    </p>
+
+    <div class="inline-flex items-center gap-3 mt-9">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80&auto=format&fit=crop" alt="Sarah M." class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://i.pravatar.cc/120?img=47'">
+      <div>
+        <div class="text-[13.5px] font-semibold text-white text-left">Sarah Mitchell</div>
+        <div class="text-[11px] mt-0.5 text-left tracking-[.06em]" style="color:#a4aabd">TRAVELED OCT 2025 · GREEN VALLEY</div>
+      </div>
+    </div>
+
+    <div class="flex gap-2 justify-center mt-10">
+      <span class="w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,.18)"></span>
+      <span class="w-[18px] h-1.5 rounded-[3px]" style="background:#d9a878"></span>
+      <span class="w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,.18)"></span>
+      <span class="w-1.5 h-1.5 rounded-full" style="background:rgba(255,255,255,.18)"></span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Trust strip -->
+<section class="py-[72px] bg-white">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 border-t border-b border-hairline">
+      <div class="flex gap-3.5 items-start py-7 px-7 border-r border-hairline first:pl-0">
+        <div class="w-10 h-10 rounded-[10px] bg-cream flex items-center justify-center flex-none text-accent">
+          <svg width="18" height="18" class="stroke-current fill-none stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-shield"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold text-[14.5px] text-ink tracking-[-0.005em]">Secure booking</div>
+          <div class="text-[12.5px] text-body mt-1.5 leading-[1.55]">SSL-encrypted checkout, PCI-DSS compliant.</div>
+        </div>
+      </div>
+      <div class="flex gap-3.5 items-start py-7 px-7 lg:border-r border-hairline">
+        <div class="w-10 h-10 rounded-[10px] bg-cream flex items-center justify-center flex-none text-accent">
+          <svg width="18" height="18" class="stroke-current fill-none stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold text-[14.5px] text-ink tracking-[-0.005em]">24 / 7 support</div>
+          <div class="text-[12.5px] text-body mt-1.5 leading-[1.55]">Real humans, every hour, in five languages.</div>
+        </div>
+      </div>
+      <div class="flex gap-3.5 items-start py-7 px-7 border-r border-hairline border-t lg:border-t-0">
+        <div class="w-10 h-10 rounded-[10px] bg-cream flex items-center justify-center flex-none text-accent">
+          <svg width="18" height="18" class="stroke-current fill-none stroke-[1.6]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-price"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold text-[14.5px] text-ink tracking-[-0.005em]">Best-price guarantee</div>
+          <div class="text-[12.5px] text-body mt-1.5 leading-[1.55]">We'll match it — and refund the difference.</div>
+        </div>
+      </div>
+      <div class="flex gap-3.5 items-start py-7 px-7 border-t lg:border-t-0">
+        <div class="w-10 h-10 rounded-[10px] bg-cream flex items-center justify-center flex-none text-accent">
+          <svg width="18" height="18" class="fill-current stroke-none"><use href="#i-star"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold text-[14.5px] text-ink tracking-[-0.005em]">12,400 + reviews</div>
+          <div class="text-[12.5px] text-body mt-1.5 leading-[1.55]">4.9 average across Tripadvisor &amp; Google.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA band -->
+<section class="pt-6 pb-24 bg-white">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="relative overflow-hidden rounded-3xl text-white px-16 py-[60px] grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-14 items-center" style="background:radial-gradient(circle at 100% 0%,rgba(217,168,120,.18) 0%,rgba(217,168,120,0) 50%),radial-gradient(circle at 0% 100%,rgba(217,168,120,.10) 0%,rgba(217,168,120,0) 60%),linear-gradient(180deg,#161e34 0%,#11192b 100%)">
+      <!-- decorative glyph -->
+      <div class="absolute right-[-80px] bottom-[-100px] font-serif italic font-light text-[340px] leading-none pointer-events-none select-none" style="color:rgba(217,168,120,.06)">S</div>
+
+      <div>
+        <span class="eyebrow" style="color:#d9a878">Personal planning</span>
+        <h3 class="font-serif font-medium leading-[1.08] tracking-[-0.025em] mt-[14px] text-white" style="font-size:clamp(32px,3.4vw,44px)">Couldn't find the trip<br>you were <span class="italic font-normal" style="color:#d9a878">looking for?</span></h3>
+        <p class="mt-[14px] text-[14px] leading-[1.65] max-w-[420px]" style="color:rgba(255,255,255,.72)">Tell us what you have in mind. Our travel designers will craft a one-of-a-kind itinerary, usually within 24 hours.</p>
+      </div>
+      <div class="flex flex-col gap-2.5 relative z-[2]">
+        <a href="#" class="inline-flex items-center justify-center gap-2.5 px-[22px] py-[14px] rounded-full bg-white text-ink text-[13.5px] font-medium transition-all duration-150 hover:bg-[#f5f5f5] whitespace-nowrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#25d366"><use href="#i-wa"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="contact.html" class="inline-flex items-center justify-center gap-2.5 px-[22px] py-[14px] rounded-full text-[13.5px] font-medium text-white transition-all duration-150 whitespace-nowrap" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)">
+          <svg width="14" height="14" class="stroke-current fill-none stroke-[1.7]" stroke-linecap="round" stroke-linejoin="round"><use href="#i-mail"/></svg> Email a planner
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="bg-cream pt-20 pb-8 text-body">
+  <div class="max-w-[1200px] mx-auto px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_.9fr_.9fr_1.2fr] gap-12">
+      <!-- brand -->
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-0.5 font-serif text-[24px] font-semibold tracking-[-0.015em] text-ink">
+          Sunny<span class="w-[5px] h-[5px] rounded-full bg-accent mx-1.5 mb-[3px] self-end inline-block"></span><span class="italic font-medium">Side</span>
+        </a>
+        <p class="mt-4 text-[13.5px] leading-[1.65] text-body max-w-[280px]">Curated travel experiences in Cappadocia and beyond — designed for travelers who notice the small things.</p>
+        <div class="flex gap-2 mt-6">
+          <a href="#" aria-label="Instagram" class="w-[34px] h-[34px] rounded-full border border-hairline-2 flex items-center justify-center text-body bg-white transition-all duration-150 hover:text-accent hover:border-accent">
+            <svg width="13" height="13" class="fill-current"><use href="#i-ig"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="w-[34px] h-[34px] rounded-full border border-hairline-2 flex items-center justify-center text-body bg-white transition-all duration-150 hover:text-accent hover:border-accent">
+            <svg width="13" height="13" class="fill-current"><use href="#i-fb"/></svg>
+          </a>
+          <a href="#" aria-label="X" class="w-[34px] h-[34px] rounded-full border border-hairline-2 flex items-center justify-center text-body bg-white transition-all duration-150 hover:text-accent hover:border-accent">
+            <svg width="13" height="13" class="fill-current"><use href="#i-x"/></svg>
+          </a>
+          <a href="#" aria-label="Pinterest" class="w-[34px] h-[34px] rounded-full border border-hairline-2 flex items-center justify-center text-body bg-white transition-all duration-150 hover:text-accent hover:border-accent">
+            <svg width="13" height="13" class="fill-current"><use href="#i-pn"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- explore -->
+      <div>
+        <h4 class="text-[11px] tracking-[.24em] uppercase text-accent font-semibold mb-[18px] mt-0">Explore</h4>
+        <ul class="list-none m-0 p-0 flex flex-col gap-[11px]">
+          <li><a href="index.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Home</a></li>
+          <li><a href="tours.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">All journeys</a></li>
+          <li><a href="day-trip.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Day trips</a></li>
+          <li><a href="private-tour.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Private tours</a></li>
+          <li><a href="overnight-tour.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Overnight escapes</a></li>
+        </ul>
+      </div>
+
+      <!-- company -->
+      <div>
+        <h4 class="text-[11px] tracking-[.24em] uppercase text-accent font-semibold mb-[18px] mt-0">Company</h4>
+        <ul class="list-none m-0 p-0 flex flex-col gap-[11px]">
+          <li><a href="about.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">About us</a></li>
+          <li><a href="b2b-login.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">B2B portal</a></li>
+          <li><a href="contact.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Contact</a></li>
+          <li><a href="privacy.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Privacy policy</a></li>
+          <li><a href="terms.html" class="text-[13.5px] text-ink-soft transition-colors duration-150 hover:text-accent">Terms of use</a></li>
+        </ul>
+      </div>
+
+      <!-- newsletter -->
+      <div>
+        <h4 class="text-[11px] tracking-[.24em] uppercase text-accent font-semibold mb-[18px] mt-0">Stay in the loop</h4>
+        <p class="text-[13px] text-body leading-[1.6] max-w-[300px] mb-4">Quiet emails — once a month — with new journeys and seasonal offers.</p>
+        <form class="flex items-center bg-white rounded-full p-[5px] border border-hairline-2 max-w-[340px]" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="your@email.com" class="flex-1 border-0 bg-transparent px-4 py-2.5 font-sans text-[13px] text-ink placeholder:text-muted focus:outline-none">
+          <button type="submit" class="bg-ink text-white rounded-full px-[18px] py-2.5 text-[13px] font-medium transition-colors duration-150 hover:bg-black">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="mt-16 pt-6 border-t border-hairline-2 flex items-center justify-between text-[12px] text-muted">
+      <div>© 2026 Sunny Side. All rights reserved. · <a href="privacy.html" class="text-ink-soft ml-1.5 hover:text-accent transition-colors duration-150">Privacy</a> · <a href="terms.html" class="text-ink-soft ml-1.5 hover:text-accent transition-colors duration-150">Terms</a></div>
+      <div class="inline-flex items-center gap-2">Powered by <b class="text-ink font-serif font-semibold text-[13px] tracking-[-0.01em]">commoware</b></div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- Floating help button -->
+<a href="#" class="fixed right-6 bottom-6 z-[60] bg-white rounded-full py-2 pr-[18px] pl-2 inline-flex items-center gap-2.5 text-[13px] font-semibold text-ink transition-transform duration-150 hover:-translate-y-0.5" style="box-shadow:0 30px 60px -24px rgba(17,25,43,.30),0 4px 12px -4px rgba(17,25,43,.06)">
+  <span class="w-[34px] h-[34px] rounded-full bg-[#25d366] flex items-center justify-center">
+    <svg width="18" height="18" class="fill-white"><use href="#i-wa"/></svg>
+  </span>
+  Need help?
+</a>
+
+
+<script>
+  // 1) Background-image fallbacks
+  const FALLBACKS = [
+    'https://images.unsplash.com/photo-1641128324972-af3212f0f6bd?w=900&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1570939274717-7eda259b50ed?w=900&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1543248939-4296e1fbe7bf?w=900&q=80&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1527838832700-5059252407fa?w=900&q=80&auto=format&fit=crop'
+  ];
+  document.querySelectorAll('[style*=background-image]').forEach((el, i) => {
+    const m = el.getAttribute('style').match(/url\(['"]?(.*?)['"]?\)/);
+    if (!m) return;
+    const probe = new Image();
+    probe.onerror = () => el.style.backgroundImage = `url('${FALLBACKS[i % FALLBACKS.length]}')`;
+    probe.src = m[1];
+  });
+  document.querySelectorAll('img:not([onerror])').forEach((img, i) => {
+    img.addEventListener('error', () => img.src = FALLBACKS[i % FALLBACKS.length]);
+  });
+
+  // 2) Hero search tab toggle
+  document.querySelectorAll('.hs-tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.hs-tab').forEach(t => {
+        t.classList.remove('bg-ink', 'text-white');
+        t.classList.add('text-body', 'hover:bg-[#f3eddf]', 'hover:text-ink');
+      });
+      tab.classList.add('bg-ink', 'text-white');
+      tab.classList.remove('text-body', 'hover:bg-[#f3eddf]', 'hover:text-ink');
+    };
+  });
+
+  // 3) Heart save toggle
+  document.querySelectorAll('.heart').forEach(h => {
+    h.onclick = e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const svg = h.querySelector('svg');
+      h.classList.toggle('on');
+      if (h.classList.contains('on')) {
+        svg.classList.remove('stroke-ink', 'fill-none');
+        svg.classList.add('fill-bad', 'stroke-bad');
+      } else {
+        svg.classList.add('stroke-ink', 'fill-none');
+        svg.classList.remove('fill-bad', 'stroke-bad');
+      }
+    };
+  });
+</script>
+
+</body>
+</html>

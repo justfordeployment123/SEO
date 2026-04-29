@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact — Sunny Side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { DEFAULT: '#0b1220', 2: '#1a2233' },
+          muted: '#5b6478',
+          soft: '#8893a7',
+          line: { DEFAULT: '#e8eaef', 2: '#f1f3f7' },
+          warm: '#fafaf7',
+          cream: '#f6f3ec',
+          accent: { DEFAULT: '#b8895a', deep: '#8c6440', soft: '#ede4d6' },
+          gold: '#c9a961',
+          success: '#2a7d5f',
+          danger: '#b54b3a',
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style type="text/tailwindcss">
+  @layer base {
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; padding: 0; }
+    img { max-width: 100%; display: block; }
+    body { -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+    ::selection { background: #ede4d6; color: #0b1220; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body class="font-sans text-ink bg-white text-[15px] leading-relaxed">
+
+  <header class="sticky top-0 z-[100] bg-white/80 backdrop-blur-xl backdrop-saturate-[180%] border-b border-line/70">
+    <div class="max-w-[1200px] mx-auto px-8 flex items-center justify-between h-[72px]">
+      <a href="index.html" class="inline-flex items-baseline gap-1.5 font-serif text-[22px] font-semibold tracking-[-0.02em] text-ink">
+        Sunny<span class="w-1.5 h-1.5 rounded-full bg-accent self-center mb-0.5 inline-block"></span>Side
+      </a>
+      <nav>
+        <ul class="hidden lg:flex gap-9 list-none m-0 p-0">
+          <li><a href="index.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Home</a></li>
+          <li><a href="day-trip.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Day Trip</a></li>
+          <li><a href="private-tour.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Private Tour</a></li>
+          <li><a href="overnight-tour.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">Overnight</a></li>
+          <li><a href="tours.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">All Tours</a></li>
+          <li><a href="about.html" class="text-sm font-medium text-ink-2 hover:text-accent-deep transition-colors duration-200 relative py-1.5">About</a></li>
+          <li><a href="contact.html" class="text-sm font-medium text-accent-deep relative py-1.5 after:absolute after:left-1/2 after:-translate-x-1/2 after:bottom-0 after:w-1 after:h-1 after:rounded-full after:bg-accent">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3.5">
+        <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-muted px-3 py-2 rounded-lg hover:bg-warm transition-colors">EN <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <a href="b2b-login.html" class="inline-flex items-center gap-2 px-[18px] py-2.5 rounded-full font-medium text-sm text-ink border border-line bg-white hover:border-ink hover:-translate-y-px hover:shadow-sm transition-all duration-200">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>B2B Portal
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- HERO (compact) -->
+  <section class="bg-cream border-b border-line">
+    <div class="max-w-[1240px] mx-auto px-8 py-9 flex items-end justify-between gap-6 flex-wrap">
+      <div>
+        <div class="flex items-center gap-2.5 text-[10.5px] tracking-[0.22em] uppercase text-muted mb-2.5">
+          <a href="index.html" class="hover:text-accent-deep transition-colors">Home</a>
+          <span class="text-soft">/</span>
+          <span class="text-ink-2 font-semibold">Contact</span>
+        </div>
+        <h1 class="font-serif font-medium tracking-[-0.02em] leading-none text-[34px] text-ink">Contact<span class="text-accent">.</span></h1>
+      </div>
+      <p class="text-[13px] text-muted max-w-[380px] leading-[1.6] hidden md:block">A planner replies usually within an hour, always within 24.</p>
+    </div>
+  </section>
+
+
+  <!-- QUICK CHANNELS -->
+  <section class="pt-12 pb-2 bg-white">
+    <div class="max-w-[1240px] mx-auto px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
+        <a href="#" class="block bg-white border border-line rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-[#25D366]/12 flex items-center justify-center flex-none">
+              <svg class="w-6 h-6 fill-[#25D366]" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </div>
+            <div>
+              <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold">Fastest reply</div>
+              <div class="font-serif text-[20px] font-semibold text-ink leading-tight tracking-[-0.012em] mt-0.5 group-hover:text-accent-deep transition-colors">WhatsApp us</div>
+              <div class="text-[12.5px] text-muted mt-1">24/7 · usually under an hour</div>
+            </div>
+          </div>
+        </a>
+        <a href="mailto:hello@sunnyside.travel" class="block bg-white border border-line rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-accent-soft flex items-center justify-center flex-none text-accent-deep">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            </div>
+            <div>
+              <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold">For the planners</div>
+              <div class="font-serif text-[20px] font-semibold text-ink leading-tight tracking-[-0.012em] mt-0.5 group-hover:text-accent-deep transition-colors">Email us</div>
+              <div class="text-[12.5px] text-muted mt-1">hello@sunnyside.travel</div>
+            </div>
+          </div>
+        </a>
+        <a href="tel:+903842712014" class="block bg-white border border-line rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_18px_40px_-18px_rgba(11,18,32,.18)] hover:-translate-y-0.5 group">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-accent-soft flex items-center justify-center flex-none text-accent-deep">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold">Old-school</div>
+              <div class="font-serif text-[20px] font-semibold text-ink leading-tight tracking-[-0.012em] mt-0.5 group-hover:text-accent-deep transition-colors">Call us</div>
+              <div class="text-[12.5px] text-muted mt-1">+90 384 271 2014 · Mon–Sat</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MAIN GRID -->
+  <section class="pt-14 pb-[100px] bg-white">
+    <div class="max-w-[1240px] mx-auto px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-16 items-start reveal">
+
+        <!-- LEFT: Info -->
+        <div>
+          <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase text-accent-deep mb-5 before:block before:w-7 before:h-px before:bg-accent">Reach us directly</div>
+          <h2 class="font-serif font-medium tracking-[-0.025em] leading-[1.05] text-[clamp(32px,3.6vw,44px)] text-ink mb-5">We'd love to <em class="italic font-normal text-accent">hear from you.</em></h2>
+          <p class="text-[15px] text-ink-2 leading-[1.7] mb-8 max-w-[460px]">Tell us what you have in mind — a date, a feeling, a half-formed idea — and one of our planners will reply (usually within an hour, always within 24).</p>
+
+          <div class="space-y-1">
+            <div class="flex items-start gap-4 py-5 border-t border-line">
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent-deep flex items-center justify-center flex-none mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold mb-1.5">Office</div>
+                <div class="text-[14.5px] text-ink font-medium leading-[1.55]">Müze Cad. 12, Göreme<br>50180 Nevşehir, Turkey</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 py-5 border-t border-line">
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent-deep flex items-center justify-center flex-none mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold mb-1.5">Office hours</div>
+                <div class="text-[14.5px] text-ink font-medium leading-[1.55]">Mon–Sat · 09:00–19:00 (UTC+3)<br><span class="text-muted text-[13px] font-normal">WhatsApp answered 24/7</span></div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 py-5 border-t border-line">
+              <div class="w-11 h-11 rounded-xl bg-accent-soft text-accent-deep flex items-center justify-center flex-none mt-0.5">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.5 0 5 1.5 5 4"/></svg>
+              </div>
+              <div>
+                <div class="text-[10.5px] tracking-[0.22em] uppercase text-muted font-semibold mb-1.5">B2B & Press</div>
+                <div class="text-[14.5px] text-ink font-medium leading-[1.55]">partnerships@sunnyside.travel<br><span class="text-muted text-[13px] font-normal">For agencies, hotels, journalists</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reply promise -->
+          <div class="mt-8 p-5 bg-cream border border-line-2 rounded-2xl flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-success/12 flex items-center justify-center flex-none">
+              <span class="w-2.5 h-2.5 rounded-full bg-success animate-pulse"></span>
+            </div>
+            <div>
+              <div class="text-[14px] font-semibold text-ink">Online now</div>
+              <div class="text-[12.5px] text-muted mt-0.5">Average reply time today: <span class="text-ink font-semibold">42 min</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <form class="bg-white border border-line rounded-[24px] p-7 lg:p-9" style="box-shadow:0 30px 60px -30px rgba(11,18,32,.18)" onsubmit="event.preventDefault(); alert('Thanks — we will be in touch shortly.');">
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">First name</span>
+              <input type="text" placeholder="Jane" required class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Last name</span>
+              <input type="text" placeholder="Doe" required class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Email</span>
+              <input type="email" placeholder="jane@example.com" required class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Phone (optional)</span>
+              <input type="tel" placeholder="+1 555 0100" class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+          </div>
+          <label class="block relative mb-4">
+            <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">What's on your mind?</span>
+            <select class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors appearance-none cursor-pointer">
+              <option>I'm planning a trip</option>
+              <option>I have a question about an existing booking</option>
+              <option>Press / media inquiry</option>
+              <option>B2B partnership</option>
+              <option>Something else</option>
+            </select>
+            <svg class="w-3 h-3 absolute right-4 top-1/2 -translate-y-1/2 text-muted pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </label>
+          <label class="block relative mb-5">
+            <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Message</span>
+            <textarea placeholder="Tell us a little about what you're looking for — dates, who's traveling, what kind of pace you like..." required class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-3 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors min-h-[140px] resize-y leading-[1.6]"></textarea>
+          </label>
+
+          <!-- Travelers + dates row -->
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Travel dates</span>
+              <input type="text" placeholder="Choose dates" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'" class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+            <label class="block relative">
+              <span class="absolute left-4 top-2.5 text-[10px] tracking-[0.18em] uppercase text-muted font-semibold pointer-events-none">Travelers</span>
+              <input type="text" placeholder="2 adults" class="w-full bg-warm border border-line-2 rounded-xl pt-7 pb-2.5 px-4 text-[14px] text-ink font-medium focus:border-ink focus:outline-none focus:bg-white transition-colors">
+            </label>
+          </div>
+
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-[15px] bg-ink text-white rounded-full font-semibold text-[14px] hover:bg-accent-deep transition-colors">
+            Send message
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+          <p class="text-[12px] text-muted mt-3.5 text-center">By sending, you agree to our <a href="privacy.html" class="text-accent-deep underline-offset-2 hover:underline">privacy policy</a>.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MAP -->
+  <section class="pb-[100px] bg-white">
+    <div class="max-w-[1240px] mx-auto px-8">
+      <div class="flex items-end justify-between gap-4 mb-6 reveal">
+        <div>
+          <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase text-accent-deep mb-3 before:block before:w-7 before:h-px before:bg-accent">Where to find us</div>
+          <h3 class="font-serif font-medium tracking-[-0.02em] leading-[1.1] text-[clamp(26px,2.8vw,34px)] text-ink">Müze Cad. 12, <em class="italic font-normal text-accent">Göreme.</em></h3>
+        </div>
+        <a href="https://maps.google.com/?q=Goreme,+Cappadocia,+Turkey" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-line text-[13px] font-medium text-ink bg-white hover:border-ink hover:-translate-y-0.5 transition-all duration-200">
+          Open in Google Maps
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M9 5h10v10"/></svg>
+        </a>
+      </div>
+      <div class="relative h-[440px] rounded-[24px] overflow-hidden border border-line reveal" style="box-shadow:0 30px 60px -30px rgba(11,18,32,.20)">
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=34.825%2C38.625%2C34.875%2C38.665&amp;layer=mapnik&amp;marker=38.6431%2C34.8289" style="width:100%;height:100%;border:0;" allowfullscreen></iframe>
+        <!-- Floating address card overlay -->
+        <div class="absolute top-6 left-6 bg-white rounded-2xl px-5 py-4 flex items-center gap-3.5 max-w-[300px]" style="box-shadow:0 18px 40px -16px rgba(11,18,32,.30)">
+          <div class="w-11 h-11 rounded-full bg-accent-soft flex items-center justify-center flex-none text-accent-deep">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="text-[10.5px] tracking-[0.18em] uppercase text-muted font-semibold">Sunny Side HQ</div>
+            <div class="text-[13.5px] text-ink font-medium mt-0.5">Müze Cad. 12, Göreme</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-warm mt-20 pt-20 pb-8 border-t border-line">
+    <div class="max-w-[1200px] mx-auto px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-14 mb-14">
+        <div class="max-w-[320px]">
+          <a href="index.html" class="inline-flex items-baseline gap-1.5 font-serif text-[26px] font-semibold tracking-[-0.02em] text-ink mb-[18px] block">Sunny<span class="w-1.5 h-1.5 rounded-full bg-accent self-center mb-0.5 inline-block"></span>Side</a>
+          <p class="text-sm text-muted leading-[1.7] mb-6">Curated travel experiences in Cappadocia and beyond — designed for travelers who notice the small things.</p>
+          <div class="flex gap-2">
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink hover:bg-ink hover:text-white hover:border-ink transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink hover:bg-ink hover:text-white hover:border-ink transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+            <a href="#" class="w-[38px] h-[38px] rounded-full border border-line bg-white flex items-center justify-center text-ink hover:bg-ink hover:text-white hover:border-ink transition-all duration-200"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-[11px] uppercase tracking-[0.15em] text-accent-deep mb-[22px] font-semibold">Explore</h5>
+          <ul class="list-none flex flex-col gap-3 m-0 p-0">
+            <li><a href="index.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Home</a></li>
+            <li><a href="tours.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">All tours</a></li>
+            <li><a href="day-trip.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Day trips</a></li>
+            <li><a href="private-tour.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Private tours</a></li>
+            <li><a href="overnight-tour.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Overnight escapes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-[11px] uppercase tracking-[0.15em] text-accent-deep mb-[22px] font-semibold">Company</h5>
+          <ul class="list-none flex flex-col gap-3 m-0 p-0">
+            <li><a href="about.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">About us</a></li>
+            <li><a href="b2b-login.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">B2B portal</a></li>
+            <li><a href="contact.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Contact</a></li>
+            <li><a href="privacy.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Privacy policy</a></li>
+            <li><a href="terms.html" class="text-sm text-ink-2 hover:text-accent-deep hover:pl-1 transition-all duration-200">Terms of use</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-[11px] uppercase tracking-[0.15em] text-accent-deep mb-[22px] font-semibold">Stay in the loop</h5>
+          <p class="text-sm text-muted leading-[1.6] mb-4">Quiet emails — once a month — with new journeys and seasonal offers.</p>
+          <form class="flex bg-white border border-line rounded-full p-1 focus-within:border-ink transition-colors" onsubmit="event.preventDefault()">
+            <input type="email" placeholder="your@email.com" required class="flex-1 border-none bg-transparent px-[18px] py-2.5 font-[inherit] text-sm text-ink placeholder:text-soft focus:outline-none">
+            <button class="px-[18px] py-2.5 bg-ink text-white rounded-full font-medium text-sm hover:bg-accent-deep transition-colors">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-line pt-7 flex items-center justify-between flex-wrap gap-4">
+        <span class="text-xs text-muted tracking-[0.02em]">© 2026 Sunny Side. All rights reserved. · <a href="privacy.html" class="text-ink-2 ml-1.5 hover:text-accent-deep transition-colors">Privacy</a> · <a href="terms.html" class="text-ink-2 hover:text-accent-deep transition-colors">Terms</a></span>
+        <span class="text-xs text-muted flex items-center gap-2">Powered by <strong class="font-serif text-sm text-ink font-semibold tracking-[-0.01em]">commoware</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 px-[18px] py-3.5 pl-3.5 bg-white border border-line rounded-full shadow-lg text-sm font-medium text-ink hover:-translate-y-0.5 hover:shadow-xl transition-all duration-[250ms]">
+    <span class="w-8 h-8 bg-[#25D366] rounded-full flex items-center justify-center flex-shrink-0">
+      <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+    </span>
+    Need help?
+  </a>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  </script>
+  <script src="shared.js"></script>
+</body>
+</html>
