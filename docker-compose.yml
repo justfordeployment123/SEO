@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    container_name: sunnyside
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    # If you want HTTPS via a reverse proxy (Traefik/Caddy), drop the ports
+    # block above and add a network + labels here instead.

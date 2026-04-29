@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found — Sunny Side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: { DEFAULT: '#0b1220', 2: '#1a2233' },
+          muted: '#5b6478',
+          soft: '#8893a7',
+          line: { DEFAULT: '#e8eaef', 2: '#f1f3f7' },
+          warm: '#fafaf7',
+          cream: '#f6f3ec',
+          accent: { DEFAULT: '#b8895a', deep: '#8c6440', soft: '#ede4d6' },
+        },
+        fontFamily: {
+          serif: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-sans text-ink bg-cream min-h-screen flex items-center justify-center px-6">
+  <div class="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full pointer-events-none opacity-90" style="background:radial-gradient(circle,rgba(184,137,90,0.18) 0%,transparent 65%)"></div>
+  <div class="absolute -bottom-40 -left-40 w-[420px] h-[420px] rounded-full pointer-events-none opacity-70" style="background:radial-gradient(circle,rgba(201,169,97,0.12) 0%,transparent 60%)"></div>
+
+  <div class="relative max-w-[640px] mx-auto text-center">
+    <a href="/" class="inline-flex items-baseline gap-1.5 font-serif text-[26px] font-semibold tracking-[-0.02em] text-ink mb-12">
+      Sunny<span class="w-1.5 h-1.5 rounded-full bg-accent self-center mb-0.5 inline-block"></span>Side
+    </a>
+
+    <div class="font-serif text-[clamp(80px,16vw,160px)] font-medium tracking-[-0.04em] leading-none text-accent mb-2">404</div>
+    <div class="inline-flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] uppercase text-accent-deep mb-5 before:block before:w-7 before:h-px before:bg-accent after:block after:w-7 after:h-px after:bg-accent">Lost in the valleys</div>
+    <h1 class="font-serif font-medium tracking-[-0.025em] leading-[1.1] text-[clamp(28px,4vw,42px)] text-ink mb-5">This page took a <em class="italic font-normal text-accent">wrong turn.</em></h1>
+    <p class="text-[15.5px] text-muted leading-[1.7] max-w-[440px] mx-auto mb-9">It happens, even to the best travelers. Let's get you back on a route we know well.</p>
+
+    <div class="flex items-center justify-center gap-3 flex-wrap">
+      <a href="/" class="inline-flex items-center gap-2.5 px-6 py-[14px] rounded-full bg-ink text-white text-[13.5px] font-medium hover:bg-accent-deep hover:-translate-y-0.5 transition-all duration-200">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+        Back to home
+      </a>
+      <a href="/tours" class="inline-flex items-center gap-2.5 px-6 py-[14px] rounded-full border border-line bg-white text-ink text-[13.5px] font-medium hover:border-ink hover:-translate-y-0.5 transition-all duration-200">
+        Browse tours
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
